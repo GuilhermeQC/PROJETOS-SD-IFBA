@@ -1,0 +1,58 @@
+{% load socialaccount %}
+{% load static %}
+
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login - TaskManager</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <main class="wrap">
+        <form class="card" method="post" action="">
+            
+            <!--{% csrf_token %} -->
+            <h1>Entrar</h1>
+            <p class="lead">Insira suas informações para continuar</p>
+
+            <label for="id_username">Email</label> 
+            <input id="id_username" name="username" type="text" autocomplete="username" required autofocus placeholder="seu@email.com">
+
+            <label for="id_password">Senha</label>
+            <div class="pwd-wrap">
+                <input id="id_password" name="password" type="password" autocomplete="current-password" required>
+                <button type="button" id="togglePwd" aria-label="Show password" class="toggle-btn">Mostrar</button>
+            </div>
+
+            <div class="row">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="remember"> Lembre-se de mim
+                </label>
+            
+            </div>
+
+            <button class="btn" type="submit">Entrar</button>
+
+            <a class="btn" id="google" href="{% provider_login_url 'google' %}">Login com Google</a>
+
+            <p class="muted">Não tem uma conta? <a href="register/">Crie uma!</a></p>
+        </form>
+    </main>
+
+    <script>
+        (function(){
+            var btn = document.getElementById('togglePwd');
+            var pwd = document.getElementById('id_password');
+            if(!btn||!pwd) return;
+            btn.addEventListener('click', function(){
+                var type = pwd.getAttribute('type') === 'password' ? 'text' : 'password';
+                pwd.setAttribute('type', type);
+                btn.textContent = type === 'password' ? 'Mostrar' : 'Esconder';
+            });
+        })();
+    </script>
+</body>
+</html>

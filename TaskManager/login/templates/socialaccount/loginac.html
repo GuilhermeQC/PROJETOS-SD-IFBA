@@ -1,0 +1,21 @@
+{% load static %} <!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar Login</title>
+    <link rel="stylesheet" href="{% static 'css/loginac.css' %}">
+</head>
+<body class="login-body"> <div class="login-container"> <h2>Entrar Via Google</h2>
+
+        <p>Estás prestes a entrar usando a tua conta Google.</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <button type="submit" class="google-btn">Continuar</button>
+        </form>
+
+    </div>
+
+</body>
+</html>
